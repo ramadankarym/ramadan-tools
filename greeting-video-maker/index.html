@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مولّد فيديو التهنئة الرمضانية | Ramadan greeting video maker</title>
+<meta name="description" content="أداة مجانية مفتوحة المصدر لإنشاء فيديو تهنئة رمضانية على جهازك: ٣٠ قالب متحرك، ٤ مقاسات، عربي وإنجليزي. Free open-source Ramadan greeting video maker that renders on your device." />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="assets/logo-256.webp" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.8" cy="5.4" r="2.6"/><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.8" cy="18.6" r="2.6"/><path d="m8.5 10.7 6.9-4.1m-6.9 6.7 6.9 4.1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.2v9.4"/><path d="m8.2 10.2 3.8 3.6 3.8-3.6"/><path d="M4.8 16.4v2.2a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m10.6 3.4 1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4L4.5 9.5l4.4-1.7 1.7-4.4Z"/><path d="m18 13.6.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.2 3.6v4.6h-4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <img src="assets/logo-256.webp" alt="" width="44" height="44" />
+  <b>رمضان كريم</b>
+</header>
+
+<main class="page">
+  <section class="creator" id="creator" aria-labelledby="creator-title">
+    <p class="eyebrow"><span class="eyebrow-line"></span> <span id="t-eyebrow">صنّع تهنئتك بنفسك</span> <span class="eyebrow-line"></span></p>
+    <h2 class="creator-title" id="creator-title">أنشئ فيديو تهنئة رمضانية</h2>
+    <p class="creator-sub" id="t-sub">اختر القالب، اكتب تهنئتك واسمك، ثم حمّل الفيديو جاهزًا للمشاركة. مجاني، بدون اشتراك، بدون علامة مائية.</p>
+
+    <div class="creator-panel">
+      <div class="creator-stage" dir="ltr">
+        <canvas id="rk-canvas" aria-label="Video preview"></canvas>
+        <div class="rk-progress" id="rk-progress" hidden><div class="rk-progress-fill" id="rk-progress-fill"></div></div>
+      </div>
+
+      <div class="creator-controls" id="rk-controls">
+        <div class="rk-field">
+          <span class="rk-label" id="t-template">القالب</span>
+          <div class="rk-pills" id="rk-templates" role="group" aria-label="القالب"></div>
+        </div>
+        <div class="rk-field">
+          <span class="rk-label" id="t-format">المقاس</span>
+          <div class="rk-pills" id="rk-formats" role="group" aria-label="المقاس"></div>
+        </div>
+        <div class="rk-field">
+          <span class="rk-label" id="t-lang">اللغة</span>
+          <div class="rk-pills" id="rk-langs" role="group" aria-label="اللغة"></div>
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-opener" id="t-opener">جملة افتتاحية (اختياري)</label>
+          <input class="rk-input" id="rk-opener" type="text" maxlength="50" placeholder="مثال: بسم الله نبدأ" />
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-line1" id="t-line1">اسم التهنئة</label>
+          <input class="rk-input" id="rk-line1" type="text" maxlength="40" />
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-line2" id="t-line2">وصف التهنئة</label>
+          <input class="rk-input" id="rk-line2" type="text" maxlength="50" />
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-closing" id="t-closing">جملة ختامية / دعاء (اختياري)</label>
+          <input class="rk-input" id="rk-closing" type="text" maxlength="60" placeholder="مثال: اللهم بلغنا رمضان" />
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-name" id="t-name">التوقيع (اختياري)</label>
+          <input class="rk-input" id="rk-name" type="text" maxlength="40" placeholder="مثال: أحمد محمد" />
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-photo" id="t-photo">صورتك في التهنئة (اختياري)</label>
+          <label class="rk-file-btn" for="rk-photo">📷 اختار صورة</label>
+          <input class="rk-input rk-file" id="rk-photo" type="file" accept="image/*" />
+          <span class="rk-note" id="rk-photo-name"></span>
+          <button class="ambience-button rk-clear-photo" id="rk-photo-clear" type="button" hidden><svg class="btn-ico" aria-hidden="true"><use href="#i-x"/></svg>إزالة الصورة</button>
+        </div>
+        <div class="rk-field">
+          <label class="rk-label" for="rk-duration"><span id="t-length">مدة الفيديو</span>: <span id="rk-duration-value">٨</span> <span id="t-seconds">ثوانٍ</span></label>
+          <input class="rk-range" id="rk-duration" type="range" min="5" max="15" step="1" value="8" />
+        </div>
+        <button class="share-button rk-make" id="rk-make" type="button">
+          <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
+          <span id="rk-make-label">إنشاء الفيديو</span>
+        </button>
+        <p class="rk-note" id="rk-unsupported" hidden></p>
+      </div>
+
+      <div class="rk-result" id="rk-result" hidden dir="ltr">
+        <video id="rk-video" controls loop muted playsinline></video>
+        <p class="rk-meta" id="rk-meta" dir="rtl"></p>
+        <div class="rk-actions" dir="rtl">
+          <button class="share-button" id="rk-download" type="button">
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <span id="t-download">تحميل الفيديو</span>
+          </button>
+          <button class="ambience-button" id="rk-again" type="button"><svg class="btn-ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="t-again">إنشاء نسخة جديدة</span></button>
+        </div>
+        <div class="rk-share" id="rk-share" dir="rtl" hidden>
+          <span class="rk-label" id="t-share">شارك التهنئة</span>
+          <div class="rk-share-buttons">
+            <button class="share-button" id="rk-share-video" type="button">
+              <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
+              <span id="t-share-video">مشاركة الفيديو</span>
+            </button>
+          </div>
+          <span class="rk-note" id="rk-share-status"></span>
+        </div>
+      </div>
+    </div>
+    <p class="creator-credit" id="t-privacy">الفيديو يُصنع بالكامل على جهازك؛ لا يُرفع أي نص أو اسم أو صورة إلى الإنترنت.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span id="foot-credit-ar">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، رخصة CC BY 4.0. الخطوط: Cairo، رخصة SIL OFL 1.1. الشعار © رمضان كريم.</span></p>
+  <p><span id="foot-credit-en">Music: “Desert City” by Kevin MacLeod (incompetech.com), CC BY 4.0. Font: Cairo, SIL OFL 1.1. Logo © Ramadan Kareem.</span></p>
+  <p><a href="https://ramadankarym.github.io/">ramadankarym.github.io</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
